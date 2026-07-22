@@ -1,0 +1,13 @@
+# Render 배포 설정 (Blueprint)
+# Render 대시보드 → New → Blueprint → 이 저장소 선택 시 자동 인식됩니다.
+services:
+  - type: web
+    name: dart-mcp-paginated
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /mcp
+    envVars:
+      - key: DART_API_KEY
+        sync: false   # 대시보드에서 직접 값 입력 (커밋에 키를 넣지 않음)
