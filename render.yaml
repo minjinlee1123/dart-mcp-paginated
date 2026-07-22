@@ -7,7 +7,8 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: python server.py
-    healthCheckPath: /mcp
+    # healthCheckPath는 지정하지 않음: /mcp는 일반 GET에 200을 주지 않아
+    # 헬스체크가 실패한다. Render는 포트 바인딩만으로 서비스를 Live로 인식한다.
     envVars:
       - key: DART_API_KEY
         sync: false   # 대시보드에서 직접 값 입력 (커밋에 키를 넣지 않음)

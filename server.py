@@ -23,6 +23,7 @@ from typing import List, Optional
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 # ---------------------------------------------------------------------------
 # 설정
@@ -52,7 +53,10 @@ DEFAULT_INSTITUTIONS: List[str] = [
 #   D004 : 공개매수
 DETAIL_TYPES = {"D001", "D002", "D003", "D004"}
 
-mcp = FastMCP("OpenDART-Paginated")
+# DNS 리바인딩 보호 비활성화 — Render 등 프록시 뒤에서 호스트 헤더 검증에 막히지 않도록.
+# (이 서버는 브라우저가 아니라 Claude 커넥터 백엔드가 호출하므로 DNS 리바인딩 위험이 없음)
+_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+mcp = FastMCP("OpenDART-Paginated", transport_security=_security)
 
 
 # ---------------------------------------------------------------------------
